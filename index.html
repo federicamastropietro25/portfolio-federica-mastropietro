@@ -145,12 +145,13 @@
 
           <div class="col-12 col-md-6 hero__colonna-foto">
             <picture class="hero__figura">
+              <!-- "sizes" è solo un suggerimento per il browser: la foto mobile è larga da 256px a 349px, quindi scrivo due valori semplici -->
               <source media="(min-width: 768px)"
                 srcset="assets/immagini/hero-desktop-528.webp 528w, assets/immagini/hero-desktop-1056.webp 1056w"
                 sizes="(min-width: 1112px) 528px, calc(50vw - 28px)" width="528" height="704">
               <img class="img-fluid hero__immagine" src="assets/immagini/hero-mobile-512.webp"
                 srcset="assets/immagini/hero-mobile-256.webp 256w, assets/immagini/hero-mobile-512.webp 512w, assets/immagini/hero-mobile-768.webp 768w"
-                sizes="min(349px, calc(24.87vw + 158.2px))" width="256" height="256"
+                sizes="(min-width: 480px) 349px, 256px" width="256" height="256"
                 alt="Ritratto di Federica Mastropietro" fetchpriority="high">
             </picture>
           </div>

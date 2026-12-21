@@ -402,8 +402,8 @@
   align-items: center;
   gap: 1.5rem; // 24px tra titolo e testo
   // Larghezza massima del testo: cresce piano piano da 295px (a 393px) a 600px (a 768px, come in Figma),
-  // così passando a desktop non cambia di colpo. Il calcolo è: 81.33vw - 24.6px.
-  max-width: clamp(18.4375rem, calc(81.33vw - 24.6px), 37.5rem);
+  // così passando a desktop non cambia di colpo. Lo calcolo con fluido().
+  max-width: fluido(18.4375rem, 37.5rem, 24.5625rem, 48rem);
   margin-inline: auto;
   text-align: center;
 

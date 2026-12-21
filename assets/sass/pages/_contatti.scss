@@ -5,14 +5,14 @@
 // =============================================================
 // INTRODUZIONE: titolo e testo centrati
 // Il blocco `.intro-pagina` è in _layout.scss. Qui regolo il paragrafo: su mobile è più stretto del titolo (263px a 393px)
-// e cresce fino a 600px (a 768px). Calcolo: 89.6vw - 89px.
+// e cresce fino a 600px (a 768px) con fluido().
 // =============================================================
 .contatti-intro {
   // Spazio tra la barra e il titolo: da 32px (mobile) a 48px (desktop), cresce piano piano (come nelle altre pagine)
   padding-top: fluido(2rem, 3rem);
 
   .intro-pagina p {
-    max-width: clamp(16.4375rem, calc(89.6vw - 89px), 37.5rem);
+    max-width: fluido(16.4375rem, 37.5rem, 24.5625rem, 48rem);
   }
 }
 

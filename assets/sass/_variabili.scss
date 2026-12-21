@@ -253,11 +253,13 @@ $caption-desktop: (
 $larghezza-min-fluida: 24.5625rem; // 393px
 $larghezza-max-fluida: 69.5rem; // 1112px
 
-@function fluido($minimo, $massimo) {
+// Parametri: $minimo e $massimo sono i due valori; $da e $a sono le larghezze della finestra tra cui il valore cresce.
+// Se non li scrivo, vale da 393px a 1112px. Esempio con altre larghezze: fluido(10rem, 14rem, 24.5625rem, 48rem) cresce da 393px a 768px.
+@function fluido($minimo, $massimo, $da: $larghezza-min-fluida, $a: $larghezza-max-fluida) {
   // di quanto cresce il valore per ogni rem di larghezza della finestra
-  $pendenza: math.div($massimo - $minimo, $larghezza-max-fluida - $larghezza-min-fluida);
-  // il valore a larghezza zero (serve per far tornare i conti a 393px)
-  $intercetta: $minimo - $pendenza * $larghezza-min-fluida;
+  $pendenza: math.div($massimo - $minimo, $a - $da);
+  // il valore a larghezza zero (serve per far tornare i conti a larghezza $da)
+  $intercetta: $minimo - $pendenza * $da;
 
   @return clamp(#{$minimo}, calc(#{$intercetta} + #{$pendenza * 100}vw), #{$massimo});
 }

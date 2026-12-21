@@ -507,7 +507,7 @@ html {
   flex-direction: column;
   align-items: center;
   gap: 1.5rem;
-  max-width: clamp(18.4375rem, 81.33vw - 24.6px, 37.5rem);
+  max-width: clamp(18.4375rem, -1.54rem + 81.3333333333vw, 37.5rem);
   margin-inline: auto;
   text-align: center;
 }
@@ -1263,7 +1263,7 @@ textarea.form-control.campo-input {
     justify-items: start;
     gap: 1.5rem;
     height: 100%;
-    padding-bottom: clamp(0px, (100vw - 48rem) * 0.35, 7.5rem);
+    padding-bottom: clamp(0rem, -16.7441860465rem + 34.8837209302vw, 7.5rem);
   }
 }
 .hero__badge-contenitore,
@@ -1315,7 +1315,7 @@ textarea.form-control.campo-input {
 .hero__figura {
   position: relative;
   display: block;
-  width: clamp(16rem, 24.87vw + 158.2px, 21.8125rem);
+  width: clamp(16rem, 9.9085rem + 24.8vw, 21.8125rem);
   aspect-ratio: 1/1;
   margin-inline: auto;
 }
@@ -1535,7 +1535,6 @@ textarea.form-control.campo-input {
   aspect-ratio: 1/1;
   overflow: hidden;
   border-radius: 1rem;
-  container-type: inline-size;
 }
 
 .intro-profilo__immagine {
@@ -1546,10 +1545,6 @@ textarea.form-control.campo-input {
   height: 180%;
   left: -30%;
   top: -32%;
-  width: calc(174.3cqw - 76.1px);
-  height: calc(232.4cqw - 101.5px);
-  left: calc(50.5px - 55.7cqw);
-  top: calc(98px - 81.1cqw);
 }
 
 .competenze {
@@ -1579,7 +1574,7 @@ textarea.form-control.campo-input {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
-  max-width: clamp(20.375rem, 40.27vw + 167.7px, 29.8125rem);
+  max-width: clamp(20.375rem, 10.4845rem + 40.2666666667vw, 29.8125rem);
 }
 @media (min-width: 768px) {
   .intro-profilo__testi {
@@ -1847,7 +1842,7 @@ textarea.form-control.campo-input {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  max-width: clamp(16.6875rem, 57vw + 43px, 30rem);
+  max-width: clamp(16.6875rem, 2.736rem + 56.8vw, 30rem);
   margin-inline: auto;
   text-align: center;
 }
@@ -1933,7 +1928,7 @@ textarea.form-control.campo-input {
 
 .cv-foto {
   position: relative;
-  width: clamp(10.875rem, 14.7vw + 116px, 14.3rem);
+  width: clamp(10.875rem, 7.2856rem + 14.6133333333vw, 14.3rem);
   margin-inline: auto;
   aspect-ratio: 1/1;
   overflow: hidden;
@@ -1986,7 +1981,7 @@ textarea.form-control.campo-input {
 }
 .cv-presentazione > p {
   margin: 0;
-  max-width: clamp(19.3125rem, 48.4vw + 119px, 30.625rem);
+  max-width: clamp(19.3125rem, 7.457rem + 48.2666666667vw, 30.625rem);
 }
 @media (min-width: 768px) {
   .cv-presentazione > p {
@@ -2073,7 +2068,6 @@ textarea.form-control.campo-input {
 
 .cv-tag {
   --spazio: 1rem;
-  --spazio: clamp(0.5rem, calc(6.96cqw - 7.9px), 1rem);
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -2083,7 +2077,14 @@ textarea.form-control.campo-input {
 }
 .cv-tag .badge-tag {
   padding-inline: 1rem;
-  padding-inline: clamp(0.75rem, 3.48cqw + 4px, 1rem);
+}
+@media (min-width: 768px) {
+  .cv-tag {
+    --spazio: clamp(0.5rem, -0.6162790698rem + 2.3255813953vw, 1rem);
+  }
+  .cv-tag .badge-tag {
+    padding-inline: clamp(0.75rem, 0.1918604651rem + 1.1627906977vw, 1rem);
+  }
 }
 
 .timeline-cv {
@@ -2305,7 +2306,7 @@ textarea.form-control.campo-input {
   padding-top: clamp(2rem, 1.4534075104rem + 2.2253129346vw, 3rem);
 }
 .contatti-intro .intro-pagina p {
-  max-width: clamp(16.4375rem, 89.6vw - 89px, 37.5rem);
+  max-width: clamp(16.4375rem, -5.636rem + 89.8666666667vw, 37.5rem);
 }
 
 .contatti-corpo {

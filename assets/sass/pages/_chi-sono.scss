@@ -34,13 +34,10 @@
   aspect-ratio: 1 / 1;
   overflow: hidden;
   border-radius: 1rem;
-  // Con container-type nella foto posso usare l'unità cqw (1% della larghezza del riquadro): il ritaglio segue la sua grandezza.
-  container-type: inline-size;
 }
 
-// La foto è più grande del riquadro e spostata, così si vede solo il viso (come in Figma). Il ritaglio mobile (riquadro 174px)
-// e desktop (248px) è un po' diverso: lo faccio cambiare piano piano con la grandezza del riquadro. "100cqw" è la larghezza
-// del riquadro; ogni formula è "A cqw + B px" e dà i valori di Figma ai due estremi. Le misure in % sono per i browser senza cqw.
+// La foto è più grande del riquadro e spostata (misure in %, relative al riquadro), così si vede solo il viso.
+// Il riquadro cambia grandezza ma resta quadrato, quindi il ritaglio resta lo stesso: una sola regola per mobile e desktop.
 .intro-profilo__immagine {
   position: absolute;
   display: block;
@@ -49,10 +46,6 @@
   height: 180%;
   left: -30%;
   top: -32%;
-  width: calc(174.3cqw - 76.1px);
-  height: calc(232.4cqw - 101.5px);
-  left: calc(50.5px - 55.7cqw);
-  top: calc(98px - 81.1cqw);
 }
 
 // =============================================================
@@ -89,8 +82,8 @@
   display: flex;
   flex-direction: column;
   gap: 1.5rem; // 24px tra titolo e testo
-  // Su mobile il testo è stretto e centrato: la larghezza cresce da 326px (393px) a circa 477px (768px), senza salti. Calcolo: 40.27vw + 167.7px.
-  max-width: clamp(20.375rem, calc(40.27vw + 167.7px), 29.8125rem);
+  // Su mobile il testo è stretto e centrato: la larghezza cresce da 326px (393px) a circa 477px (768px), senza salti.
+  max-width: fluido(20.375rem, 29.8125rem, 24.5625rem, 48rem);
 
   @include da-desktop {
     gap: 1rem; // 16px
@@ -416,8 +409,8 @@
   flex-direction: column;
   gap: 0.5rem; // 8px
   // Larghezza del testo su mobile: cresce piano piano da 267px (393px) a circa 480px (767px), così il titolo non va su troppe righe.
-  // Il calcolo è: 57vw + 43px.
-  max-width: clamp(16.6875rem, calc(57vw + 43px), 30rem);
+  // (uso fluido(): minimo, massimo, e le due larghezze di finestra tra cui cresce)
+  max-width: fluido(16.6875rem, 30rem, 24.5625rem, 48rem);
   margin-inline: auto;
   text-align: center;
 

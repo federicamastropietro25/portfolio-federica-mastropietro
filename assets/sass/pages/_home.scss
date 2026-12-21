@@ -57,8 +57,8 @@
     gap: 1.5rem; // 24px tra badge e testo
     height: 100%;
     // Spazio sotto il blocco: alza il testo per centrarlo come in Figma. 120px a schermo largo, scende fino a 0 a 768px
-    // con clamp(minimo, valore, massimo) e la larghezza della finestra (vw).
-    padding-bottom: clamp(0px, calc((100vw - 48rem) * 0.35), $navigazione-padding-sopra + $navigazione-padding-sotto + 3rem);
+    // (cresce da 768px a 1112px con fluido()).
+    padding-bottom: fluido(0rem, $navigazione-padding-sopra + $navigazione-padding-sotto + 3rem, 48rem, $larghezza-max-fluida);
   }
 }
 
@@ -109,8 +109,8 @@
 .hero__figura {
   position: relative;
   display: block;
-  // Mobile: quadrato che cresce da 256px (393px) a 349px (767px), così a 768px, quando la foto riempie la colonna, non c'è salto. Calcolo: 24.87vw + 158.2px.
-  width: clamp(16rem, calc(24.87vw + 158.2px), 21.8125rem);
+  // Mobile: quadrato che cresce da 256px (393px) a 349px (767px), così a 768px, quando la foto riempie la colonna, non c'è salto.
+  width: fluido(16rem, 21.8125rem, 24.5625rem, 48rem);
   aspect-ratio: 1 / 1;
   margin-inline: auto;
 

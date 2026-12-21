@@ -14,11 +14,11 @@
 
 // Riquadro della foto con gli angoli arrotondati.
 
-// Mobile: quadrato che cresce da 174px (393px) a circa 229px (767px), senza salto a 768px. Calcolo: 14.7vw + 116px.
+// Mobile: quadrato che cresce da 174px (393px) a circa 229px (767px), senza salto a 768px.
 // Desktop: largo quanto la colonna, con la proporzione di Figma (344 x 408) mantenuta da aspect-ratio.
 .cv-foto {
   position: relative;
-  width: clamp(10.875rem, calc(14.7vw + 116px), 14.3rem);
+  width: fluido(10.875rem, 14.3rem, 24.5625rem, 48rem);
   margin-inline: auto;
   aspect-ratio: 1 / 1;
   overflow: hidden;
@@ -75,7 +75,7 @@
   // Il testo di presentazione: su mobile largo da 309px (come in Figma) fino a circa 490px, poi libero
   >p {
     margin: 0;
-    max-width: clamp(19.3125rem, calc(48.4vw + 119px), 30.625rem);
+    max-width: fluido(19.3125rem, 30.625rem, 24.5625rem, 48rem);
 
     @include da-desktop {
       max-width: none;
@@ -168,12 +168,11 @@
 }
 
 // Etichette (Hard Skills e Soft Skills), centrate (a sinistra con due colonne).
-// Spazio tra le etichette (--spazio) e padding laterale crescono con la larghezza della colonna (unità cqw): 8px e 12px
-// a 229px, 16px e 16px da 344px (come in Figma). Se la colonna è sotto i 264px le etichette vanno una per riga
-// (vedi @container in fondo), così non resta mai un'etichetta sola in mezzo a righe da due. Calcolo: spazio = 6.96cqw - 7.9px, padding = 3.48cqw + 4px.
+// Su mobile spazio e padding sono fissi (16px). Da desktop la colonna è stretta e cresce con la finestra: spazio da 8px a 16px e
+// padding da 12px a 16px tra 768px e 1112px, con fluido() (a 1112px la colonna è larga 344px, come in Figma). Se la colonna è sotto i 264px le etichette vanno una per riga
+// (vedi @container in fondo), così non resta mai un'etichetta sola in mezzo a righe da due.
 .cv-tag {
   --spazio: 1rem;
-  --spazio: clamp(0.5rem, calc(6.96cqw - 7.9px), 1rem);
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -183,7 +182,14 @@
 
   .badge-tag {
     padding-inline: 1rem;
-    padding-inline: clamp(0.75rem, calc(3.48cqw + 4px), 1rem);
+  }
+
+  @include da-desktop {
+    --spazio: #{fluido(0.5rem, 1rem, 48rem, 69.5rem)};
+
+    .badge-tag {
+      padding-inline: fluido(0.75rem, 1rem, 48rem, 69.5rem);
+    }
   }
 }
 
