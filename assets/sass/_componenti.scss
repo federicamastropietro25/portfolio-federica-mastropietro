@@ -419,19 +419,19 @@
         }
     }
 
-    // Errore: dopo che ho toccato il campo e il valore non è valido
-    // (":user-invalid" è un selettore che il browser attiva SOLO dopo che ho toccato il campo o provato
-    // a inviare: così il campo non è rosso già quando apro la pagina, come succederebbe con ":invalid")
+    // Errore: lo script (emailjs-form.js) mette aria-invalid="true" sul campo quando il valore non è valido, dopo che
+    // l'ho toccato o provato a inviare: così il campo non è rosso già quando apro la pagina. Uso questo attributo (che
+    // serve anche agli screen reader) e non ":user-invalid", così lo stato visibile e quello letto sono sempre gli stessi.
     // Il bordo resta da 1px (se lo facessi di 1,5px il browser lo arrotonda e il campo cambierebbe altezza, spostando
     // gli altri campi): il mezzo pixel in più lo aggiungo con un'ombra, che non occupa spazio.
-    &:user-invalid {
+    &[aria-invalid="true"] {
         background-color: $error-red-50;
         border: 1px solid $error-red-500;
         box-shadow: 0 0 0 0.5px $error-red-500;
     }
 
     // Errore e selezionato insieme: resta il look pressed, ma il bordo rosso mi dice che c'è ancora un problema
-    &:user-invalid:focus {
+    &[aria-invalid="true"]:focus {
         border-color: $error-red-500;
         box-shadow: 0 0 0 0.5px $error-red-500;
     }
@@ -452,7 +452,7 @@
 // L'etichetta diventa rossa se il suo campo non è valido
 // Uso :has(...), che vuol dire "che contiene": un .campo che contiene un input non valido. Serve per colorare l'etichetta,
 // che nell'HTML sta prima dell'input. Nei browser molto vecchi l'etichetta resta del colore normale.
-.campo:has(.campo-input:user-invalid) .campo-label {
+.campo:has(.campo-input[aria-invalid="true"]) .campo-label {
     color: $error-red-900;
 }
 
@@ -476,14 +476,15 @@ textarea.form-control.campo-input {
     resize: vertical;
 }
 
-// Messaggio d'errore sotto il campo: è invisibile finché il campo non è valido, ma il suo spazio è sempre riservato
-// ("visibility: hidden" e non "display: none"), così quando compare nessun altro campo si sposta.
+// Messaggio d'errore sotto il campo: nell'HTML è un paragrafo VUOTO (quindi non si vede), ma ha un'altezza fissa, così il suo
+// spazio è sempre riservato e quando lo script ci scrive il testo nessun altro campo si sposta.
 // Il messaggio è alto 16px, su UNA riga (i testi sono brevi), a 4px dal campo; sotto ci sono 16px: in tutto 36px
 // dal campo al successivo (in Figma sono 24px: 12px in più per avere il messaggio senza spostare nulla e con aria intorno).
-// Compare solo con il CSS (:user-invalid + :has). aria-live="polite" lo fa leggere dagli screen reader.
-// Esempio: <p class="campo-errore" aria-live="polite">Inserisci un indirizzo email valido.</p>
+// Il testo lo scrive lo script (emailjs-form.js) quando il campo non è valido: siccome il testo cambia davvero,
+// aria-live="polite" lo fa leggere dagli screen reader. aria-describedby sul campo lo collega al suo messaggio.
+// Esempio: <input ... aria-describedby="errore-email" data-errore="Inserisci un indirizzo email valido.">
+//          <p class="campo-errore" id="errore-email" aria-live="polite"></p>
 .campo-errore {
-    visibility: hidden;
     margin: -0.25rem 0 0; // 8px di gap del .campo meno 4px = 4px sotto il campo
     height: 1rem; // 16px
     font-size: 0.875rem; // 14px (Body small)
@@ -491,10 +492,6 @@ textarea.form-control.campo-input {
     font-weight: $peso-medium;
     letter-spacing: 0.01em;
     color: $error-red-900;
-}
-
-.campo:has(.campo-input:user-invalid) .campo-errore {
-    visibility: visible;
 }
 
 // Quando il modulo è abbastanza largo (almeno 384px) il messaggio d'errore sta sulla stessa riga dell'etichetta,
@@ -530,6 +527,7 @@ textarea.form-control.campo-input {
         grid-row: 2;
     }
 }
+
 // =============================================================
 // ESITO DELL'INVIO DEL MODULO (successo / errore)
 // Il testo lo inserisce lo script di EmailJS dentro <p class="esito-invio" role="status" aria-live="polite">.

@@ -1,6 +1,7 @@
 /* ============================================================
    INVIO DEL MODULO DI CONTATTO CON EMAILJS
    Questo è l'UNICO file JavaScript del sito (insieme alla libreria di EmailJS): serve solo nella pagina Contatti.
+   Fa due cose: controlla i campi del modulo (messaggi d'errore accessibili) e poi invia il messaggio con EmailJS.
    ============================================================ */
 
 /* ------------------------------------------------------------
@@ -41,10 +42,59 @@ function mostraEsito(testo, riuscito) {
   esito.classList.toggle("esito-errore", !riuscito);
 }
 
-// Quando premo "Invia Messaggio" il browser controlla prima i campi (required, email valida).
-// Questo codice parte SOLO se tutti i campi sono validi.
+/* ------------------------------------------------------------
+   4. CONTROLLO DEI CAMPI (al posto dei fumetti del browser)
+   Il modulo ha novalidate, quindi il browser non mostra i suoi messaggi: li mostro io, sotto il campo.
+   Per sapere se un campo è valido uso comunque le regole native dell'HTML (required, type="email") con checkValidity().
+   ------------------------------------------------------------ */
+const campi = modulo.querySelectorAll(".campo-input");
+
+// Controlla UN campo. Se non è valido: aggiungo aria-invalid="true" (lo dice agli screen reader e il CSS lo colora di rosso)
+// e scrivo il messaggio nel suo paragrafo (il testo che cambia è ciò che fa leggere aria-live). Se è valido, tolgo tutto.
+function controllaCampo(campo) {
+  const messaggio = document.getElementById(campo.getAttribute("aria-describedby"));
+  if (campo.checkValidity()) {
+    campo.removeAttribute("aria-invalid");
+    messaggio.textContent = "";
+    return true;
+  }
+  campo.setAttribute("aria-invalid", "true");
+  messaggio.textContent = campo.dataset.errore; // il testo sta nell'HTML, in data-errore
+  return false;
+}
+
+campi.forEach(function (campo) {
+  // Appena scrivo nel campo lo segno come "toccato": prima di allora non mostro errori (il campo vuoto non è subito rosso)
+  campo.addEventListener("input", function () {
+    campo.dataset.toccato = "true";
+    // Se il campo era in errore, lo ricontrollo a ogni lettera: l'errore sparisce appena il valore diventa giusto
+    if (campo.hasAttribute("aria-invalid")) {
+      controllaCampo(campo);
+    }
+  });
+  // Quando esco da un campo toccato, lo controllo
+  campo.addEventListener("blur", function () {
+    if (campo.dataset.toccato) {
+      controllaCampo(campo);
+    }
+  });
+});
+
+// Quando premo "Invia Messaggio" parte questo codice, anche se i campi non sono validi (c'è novalidate):
+// controllo tutti i campi; se qualcuno è sbagliato mostro gli errori, porto il cursore sul primo e non invio niente.
 modulo.addEventListener("submit", function (evento) {
   evento.preventDefault(); // non ricarico la pagina: invio i dati da qui
+
+  let primoErrato = null;
+  campi.forEach(function (campo) {
+    if (!controllaCampo(campo) && !primoErrato) {
+      primoErrato = campo;
+    }
+  });
+  if (primoErrato) {
+    primoErrato.focus(); // lo screen reader legge l'etichetta del campo e il suo messaggio d'errore
+    return;
+  }
 
   // Disattivo il bottone mentre invio, così non si può premere due volte
   bottone.disabled = true;
@@ -58,6 +108,9 @@ modulo.addEventListener("submit", function (evento) {
     .then(function () {
       mostraEsito(TESTO_SUCCESSO, true);
       modulo.reset(); // svuoto i campi
+      campi.forEach(function (campo) {
+        delete campo.dataset.toccato; // i campi tornano "non toccati": vuoti ma senza errori
+      });
     })
     .catch(function () {
       mostraEsito(TESTO_ERRORE, false);

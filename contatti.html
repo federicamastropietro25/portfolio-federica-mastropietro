@@ -169,31 +169,39 @@
           </div>
 
           <!-- Scheda con il modulo. Invia l'email con EmailJS (script in assets/js/emailjs-form.js, in fondo alla pagina); i nomi dei campi
-               (name, email, message) sono quelli del template di EmailJS. Uso la validazione del browser (required, type="email"), senza novalidate -->
+               (name, email, message) sono quelli del template di EmailJS.
+               Validazione: scelgo UNA sola strada. Metto novalidate (così il browser non mostra il suo fumetto) e controllo i campi
+               con lo script, che usa comunque le regole native (required, type="email") tramite checkValidity().
+               Per ogni campo: il messaggio d'errore sta nel <p class="campo-errore"> (parte vuoto, lo script ci scrive il testo
+               preso da data-errore, così aria-live lo fa leggere agli screen reader); aria-describedby collega il campo al suo
+               messaggio e lo script aggiunge aria-invalid="true" quando il campo non è valido. -->
           <div class="col-12 col-md-7 order-1 order-md-2">
             <div class="contatti-scheda">
-              <form class="modulo" id="modulo-contatti" aria-label="Modulo di contatto">
+              <form class="modulo" id="modulo-contatti" aria-label="Modulo di contatto" novalidate>
                 <div class="campo">
                   <label class="form-label campo-label" for="nome">Nome e Cognome <span
                       aria-hidden="true">*</span></label>
                   <input class="form-control campo-input" type="text" id="nome" name="name" placeholder="Mario Rossi"
-                    autocomplete="name" required>
-                  <p class="campo-errore" aria-live="polite">Inserisci il tuo nome e cognome.</p>
+                    autocomplete="name" required aria-describedby="errore-nome"
+                    data-errore="Inserisci il tuo nome e cognome.">
+                  <p class="campo-errore" id="errore-nome" aria-live="polite"></p>
                 </div>
 
                 <div class="campo">
                   <label class="form-label campo-label" for="email">Email <span aria-hidden="true">*</span></label>
                   <input class="form-control campo-input" type="email" id="email" name="email"
-                    placeholder="mario.rossi@esempio.it" autocomplete="email" required>
-                  <p class="campo-errore" aria-live="polite">Inserisci un indirizzo email valido.</p>
+                    placeholder="mario.rossi@esempio.it" autocomplete="email" required aria-describedby="errore-email"
+                    data-errore="Inserisci un indirizzo email valido.">
+                  <p class="campo-errore" id="errore-email" aria-live="polite"></p>
                 </div>
 
                 <div class="campo">
                   <label class="form-label campo-label" for="messaggio">Messaggio <span
                       aria-hidden="true">*</span></label>
                   <textarea class="form-control campo-input" id="messaggio" name="message"
-                    placeholder="Raccontami della tua richiesta." autocomplete="off" rows="5" required></textarea>
-                  <p class="campo-errore" aria-live="polite">Scrivi un messaggio per continuare.</p>
+                    placeholder="Raccontami della tua richiesta." autocomplete="off" rows="5" required
+                    aria-describedby="errore-messaggio" data-errore="Scrivi un messaggio per continuare."></textarea>
+                  <p class="campo-errore" id="errore-messaggio" aria-live="polite"></p>
                 </div>
 
                 <button class="btn bottone-primario" type="submit">Invia Messaggio</button>
