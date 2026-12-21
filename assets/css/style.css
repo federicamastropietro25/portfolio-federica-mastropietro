@@ -38,6 +38,7 @@ h2,
 h3 {
   font-family: "Plus Jakarta Sans", sans-serif;
   color: #6A4334;
+  text-wrap: balance;
 }
 
 h1 {
@@ -103,6 +104,7 @@ h3 {
 }
 
 .testo-grande {
+  text-wrap: balance;
   font-size: clamp(1rem, 0.8633518776rem + 0.5563282337vw, 1.25rem);
   line-height: clamp(1.5rem, 1.2267037552rem + 1.1126564673vw, 2rem);
   font-weight: 400;
@@ -162,6 +164,10 @@ html {
   html {
     scroll-padding-top: 8rem;
   }
+}
+
+.testo-su-riga {
+  display: block;
 }
 
 .testo-desktop {
@@ -1211,8 +1217,8 @@ textarea.form-control.campo-input {
   margin-bottom: 0.5rem;
 }
 .card-valore--centrata .card-valore__titolo {
-  white-space: nowrap;
-  font-size: min(clamp(1.25rem, 1.079189847rem + 0.6954102921vw, 1.5625rem), 13.3333333333cqw);
+  text-wrap: balance;
+  font-size: clamp(1.25rem, 1.079189847rem + 0.6954102921vw, 1.5625rem);
 }
 
 .hero {
@@ -1372,6 +1378,16 @@ textarea.form-control.campo-input {
 @media (min-width: 768px) {
   .hero__intro p {
     max-width: 25.25rem;
+  }
+}
+.hero__intro .hero__frase {
+  max-width: 24ch;
+  margin-inline: auto;
+  text-wrap: balance;
+}
+@media (min-width: 768px) {
+  .hero__intro .hero__frase {
+    margin-inline: 0;
   }
 }
 
@@ -1874,6 +1890,21 @@ textarea.form-control.campo-input {
   }
 }
 
+@media (min-width: 768px) {
+  .domanda-invito {
+    display: block;
+  }
+}
+
+#titolo-chi-sono {
+  max-width: 14ch;
+}
+@media (min-width: 768px) {
+  #titolo-chi-sono {
+    max-width: none;
+  }
+}
+
 .portfolio-intro {
   padding-top: clamp(2rem, 1.4534075104rem + 2.2253129346vw, 3rem);
 }
@@ -1884,6 +1915,16 @@ textarea.form-control.campo-input {
 
 .griglia-progetti--portfolio {
   gap: 1.5rem;
+}
+
+#titolo-portfolio {
+  max-width: 14ch;
+  margin-inline: auto;
+}
+@media (min-width: 768px) {
+  #titolo-portfolio {
+    max-width: none;
+  }
 }
 
 .cv-intro {
@@ -2251,6 +2292,15 @@ textarea.form-control.campo-input {
     flex-wrap: nowrap;
   }
 }
+#titolo-cv {
+  max-width: 12ch;
+}
+@media (min-width: 768px) {
+  #titolo-cv {
+    max-width: none;
+  }
+}
+
 .contatti-intro {
   padding-top: clamp(2rem, 1.4534075104rem + 2.2253129346vw, 3rem);
 }

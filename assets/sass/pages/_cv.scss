@@ -434,3 +434,12 @@
     flex-wrap: nowrap;
   }
 }
+// Titolo con il nome: su mobile la larghezza massima in "ch" (circa 12 caratteri) lo fa andare a capo dopo "Federica",
+// come nel design, senza <br> nell'HTML. Da desktop sta su una riga.
+#titolo-cv {
+  max-width: 12ch;
+
+  @include da-desktop {
+    max-width: none;
+  }
+}

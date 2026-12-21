@@ -131,11 +131,11 @@
               </div>
 
               <div class="intro-profilo__testi">
-                <h1 id="titolo-chi-sono">Chi sono <span class="testo-mobile"><br></span>e cosa faccio</h1>
+                <h1 id="titolo-chi-sono">Chi sono e cosa faccio</h1>
                 <!-- Alcune parole cambiano tra mobile e desktop (come nel design): con le classi testo-mobile e
                      testo-desktop il CSS mostra solo la versione giusta -->
                 <p class="testo-grande">
-                  <span class="testo-mobile">Ciao, sono Federica.<br></span><span class="testo-desktop">Ciao, sono
+                  <span class="testo-mobile testo-su-riga">Ciao, sono Federica.</span><span class="testo-desktop">Ciao, sono
                     Federica. </span>Come
                   UX/UI Designer unisco la mia passione per la creatività a un approccio rigoroso ed empatico: il design
                   <span class="testo-mobile">è</span><span class="testo-desktop">non è solo estetica, ma</span> ascolto
@@ -162,7 +162,7 @@
                   <div class="card-valore card-valore--centrata h-100">
                     <span class="card-valore__icona"><img src="assets/icone/brand-safari.svg" alt="" width="24"
                         height="24"></span>
-                    <h3 class="card-valore__titolo">UX Research &amp;<br>Strategy</h3>
+                    <h3 class="card-valore__titolo">UX Research &amp; Strategy</h3>
                     <p class="card-valore__testo">Analisi utente, ricerca preliminare e mappature dei flussi.<span
                         class="testo-desktop"> Ideale per partire con basi solide e capire i bisogni del
                         pubblico.</span></p>
@@ -172,7 +172,7 @@
                   <div class="card-valore card-valore--centrata h-100">
                     <span class="card-valore__icona"><img src="assets/icone/layout.svg" alt="" width="24"
                         height="24"></span>
-                    <h3 class="card-valore__titolo">UI Design &amp;<br>Prototyping</h3>
+                    <h3 class="card-valore__titolo">UI Design &amp; Prototyping</h3>
                     <p class="card-valore__testo"><span class="testo-mobile">Progettazione interfacce digitali e
                         prototipi
                         high-fidelity.</span><span class="testo-desktop">Progettazione di interfacce digitali, web e
@@ -184,7 +184,7 @@
                   <div class="card-valore card-valore--centrata h-100">
                     <span class="card-valore__icona"><img src="assets/icone/file-text.svg" alt="" width="24"
                         height="24"></span>
-                    <h3 class="card-valore__titolo">UX<br>Copywriting</h3>
+                    <h3 class="card-valore__titolo">UX Copywriting</h3>
                     <p class="card-valore__testo"><span class="testo-mobile">Scrittura di testi orientati all'utente con
                         l'uso di parole chiave.</span><span class="testo-desktop">Scrittura e cura dei testi, micro-copy
                         e
@@ -197,7 +197,7 @@
                   <div class="card-valore card-valore--centrata h-100">
                     <span class="card-valore__icona"><img src="assets/icone/palette.svg" alt="" width="24"
                         height="24"></span>
-                    <h3 class="card-valore__titolo">Grafica &amp; Visual<br>Design</h3>
+                    <h3 class="card-valore__titolo">Grafica &amp; Visual Design</h3>
                     <p class="card-valore__testo"><span class="testo-mobile">Creazione identità visiva e design system
                         per
                         un design scalabile.</span><span class="testo-desktop">Costruzione dell'identità visiva, style
@@ -334,9 +334,8 @@
             <div class="collabora">
               <div class="collabora__testi">
                 <h2 id="titolo-collabora">Vuoi creare qualcosa insieme?</h2>
-                <!-- Da desktop vado a capo dopo la domanda (il br dentro testo-desktop si vede solo da desktop) -->
-                <p class="testo-grande">Hai un progetto in mente o vuoi solo scambiare delle idee?<span
-                    class="testo-desktop"><br></span> Scrivimi oppure scopri il mio percorso nel&nbsp;CV.</p>
+                <!-- Da desktop la domanda sta su una riga sua: lo fa il CSS (classe domanda-invito), senza <br> -->
+                <p class="testo-grande"><span class="domanda-invito">Hai un progetto in mente o vuoi solo scambiare delle idee?</span> Scrivimi oppure scopri il mio percorso nel&nbsp;CV.</p>
               </div>
               <div class="collabora__azioni">
                 <a class="btn bottone-primario" href="contatti.html">Scrivimi un messaggio</a>

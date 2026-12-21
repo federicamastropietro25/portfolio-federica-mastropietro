@@ -884,10 +884,10 @@ textarea.form-control.campo-input {
         margin-bottom: 0.5rem; // 8px + gap 8px = 16px
     }
 
-    // I titoli stanno sempre su due righe (le interruzioni sono nell'HTML con <br>): nowrap impedisce altri a capo e "min(a, b)"
-    // prende il più piccolo tra la grandezza normale (a) e quella che fa entrare la riga più lunga nella card (b = larghezza / 7,5).
+    // Il titolo va a capo da solo: text-wrap: balance divide le parole in modo equilibrato (di solito su due righe),
+    // senza <br> e senza forzare la larghezza. La grandezza cresce con fluido() come gli altri titoli.
     .card-valore__titolo {
-        white-space: nowrap;
-        font-size: min(fluido(1.25rem, 1.5625rem), calc(100cqw / 7.5));
+        text-wrap: balance;
+        font-size: fluido(1.25rem, 1.5625rem);
     }
 }

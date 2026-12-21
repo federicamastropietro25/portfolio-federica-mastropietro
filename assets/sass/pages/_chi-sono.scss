@@ -464,3 +464,18 @@
     }
   }
 }
+// Invito finale: da desktop la domanda sta su una riga sua (al posto di un <br> nell'HTML).
+.domanda-invito {
+  @include da-desktop {
+    display: block;
+  }
+}
+
+// Titolo della pagina: su mobile la larghezza massima in "ch" lo divide in due righe equilibrate, senza <br> nell'HTML.
+#titolo-chi-sono {
+  max-width: 14ch;
+
+  @include da-desktop {
+    max-width: none;
+  }
+}

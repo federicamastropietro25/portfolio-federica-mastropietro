@@ -177,6 +177,18 @@
       max-width: 25.25rem; // 404px
     }
   }
+
+  // Frase della hero: niente <br> nell'HTML. Su mobile la larghezza massima in "ch" (circa 24 caratteri) e text-wrap: balance
+  // la dividono in tre righe equilibrate; da desktop vale il max-width di 404px qui sopra.
+  .hero__frase {
+    max-width: 24ch;
+    margin-inline: auto;
+    text-wrap: balance;
+
+    @include da-desktop {
+      margin-inline: 0;
+    }
+  }
 }
 
 .hero__azioni {

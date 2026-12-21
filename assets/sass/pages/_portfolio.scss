@@ -23,3 +23,13 @@
 .griglia-progetti--portfolio {
   gap: 1.5rem; // 24px
 }
+// Titolo della pagina: su mobile la larghezza massima in "ch" (circa 14 caratteri) e text-wrap: balance lo dividono
+// in due righe equilibrate ("Progetti e" / "Case Studies"), senza <br> nell'HTML. Da desktop sta su una riga.
+#titolo-portfolio {
+  max-width: 14ch;
+  margin-inline: auto;
+
+  @include da-desktop {
+    max-width: none;
+  }
+}

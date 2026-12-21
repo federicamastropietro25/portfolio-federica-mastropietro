@@ -40,6 +40,8 @@ h2,
 h3 {
   font-family: $font-principale;
   color: $colore-titoli;
+  // Ripartisce le parole in modo equilibrato sulle righe: niente parola sola nell'ultima riga e niente <br> a mano.
+  text-wrap: balance;
 }
 
 // TITOLI FLUIDI: dimensione e interlinea crescono piano piano da 393px (valori mobile di Figma) a 1112px (valori desktop),
@@ -74,6 +76,7 @@ h3 {
 
 // Testo grande (in Figma c'è solo su desktop: su mobile resta uguale al testo normale)
 .testo-grande {
+  text-wrap: balance;
   @include stile-testo-fluido($body-mobile, $body-large-desktop);
 }
 
@@ -131,6 +134,12 @@ html {
 // <span class="testo-mobile">testo corto</span><span class="testo-desktop">testo lungo</span>
 // (con display: none il testo nascosto non viene letto neanche dagli screen reader)
 // =============================================================
+// Frase su una riga tutta sua (al posto di un <br>): la classe va su un elemento <span> e lo rende un blocco.
+// Sta PRIMA della regola "da desktop" qui sotto, così su desktop vince "display: none" di .testo-mobile.
+.testo-su-riga {
+  display: block;
+}
+
 .testo-desktop {
   display: none;
 }
